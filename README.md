@@ -1,3 +1,21 @@
+# Erdős’s divergence question for the normalized count of coprime pairs with equal divisor sums
+
+## Original statement
+
+For real $x\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\le a<b<x$, $\gcd(a,b)=1$, and $\sigma(a)=\sigma(b)$.
+
+Does $\displaystyle\lim_{x\to+\infty}\frac{h(x)}{x}=+\infty$ hold?
+
+## Source or original work
+
+Paul Erdős, Remarks on number theory II. Some problems on the sigma function (1959), printed page 172. The 1974 restatement on printed page 201 specifies the counting cutoff.
+
+## Definitions and assumptions
+
+For each positive integer $n$, write $\sigma(n)=\sum_{d\mid n}d$ for the sum of its positive divisors.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
