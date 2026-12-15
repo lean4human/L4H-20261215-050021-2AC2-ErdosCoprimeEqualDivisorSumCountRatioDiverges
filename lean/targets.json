@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d641bf407359692c52e95829d9cda21b780df40d6fb16888f469538ead267b13",
-      "source": {
-        "revision": "fa0c086294bbb519eff73c27c5807fb2138033c1",
-        "path": "README.md",
-        "sha256": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Er59c, printed page 172, final question. Er74b, Section III, printed page 201, final paragraph, makes the cutoff explicit.",
-        "prior_credit": "Erdős asked the question in the 1959 paper. The 1974 article outlined the limit superior and stated that a full limit argument could be supplied. Paul Pollack and Carl Pomerance gave a complete proof in Section 6 of their 2016 paper. The fixed coprime power-bound theorem also implies the full limit."
-      },
       "reading": {
         "en": {
           "statement": "For real $x\\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$, $\\gcd(a,b)=1$, and $\\sigma(a)=\\sigma(b)$.\n\nDoes $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$ hold?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于互素等约数和对归一化计数的发散问题",
           "value": "这个目标保留了历史原问，要求互素对计数最终超过截点的任意固定倍数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "严格上端在整数截点排除等于截点的第二分量，非整数截点用上取整保持同一数对集。任何有限初值对 atTop 均无影响。",
+        "correspondence": {
+          "conclusion": "随着截点趋向正无穷，h(x)/x 趋向正无穷，即对每个实阈值最终都超过该阈值。",
+          "correspondence": "有限集积及过滤实现计数，实数类型的商与 Tendsto 表达全极限。上取整给出实截点与自然数截点间的双向等价。",
+          "definitions": "σ(n) 为所有正约数的和。h 是相异、互素且等约数和的正整数对按大小排序后的计数。",
+          "hypotheses": "每对满足 1≤a<b<x、最大公约数为一和约数和相等。实数截点取 x≥1，Lean 以自然数截点表达同一渐近问题。",
+          "reviewer": "site-review-Zrfitdx39_ECsTXZXHdSLtvcOxmF079vfJzpigOXcxk",
+          "scope": "历史分类为开放问题。1974 年第 202 页给出上极限纲要，2016 年第 6 节给出全极限的完整书面证明。固定近二次下界也是同一 h 的充分证据。",
+          "source_statement": "Er59c 第 172 页最后三问中的第三问，式（4）和其下的全极限。Er74b 第 III 节第 201 页末重述并明定 a<b<x。"
+        },
+        "dependencies": "冻结目标使用 Mathlib。书面证明以闭截点给出超线性下界，固定 Lean 来源的同一严格计数则提供近二次下界。两者分别推出所登记极限。",
+        "domains": "计数两分量为正整数，正文截点为 x≥1 的实数，Lean 截点为自然数，归一化商与目标阈值为实数。",
+        "evidence": {
+          "audit_sha256": "53cfe08f25cc54c79a1c6531de90fb8c31e70a4465daa6f35a5a1a4cea1125fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24ec87426a4a33cc654f0d5c655c636ab808e6553833555b66a45e32fed41342"
+        },
+        "nonvacuity": "例如 (14,15) 互素且约数和同为二十四，在截点十六计入。极限对每个实阈值提出最终的要求。",
+        "preparer": "site-publication-fa0c086294bbb519eff73c27c5807fb2138033c1",
+        "reviewer": "site-review-Zrfitdx39_ECsTXZXHdSLtvcOxmF079vfJzpigOXcxk",
+        "source_sha256": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f",
+        "target_digest": "d641bf407359692c52e95829d9cda21b780df40d6fb16888f469538ead267b13"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er59c, printed page 172, final question. Er74b, Section III, printed page 201, final paragraph, makes the cutoff explicit.",
+        "path": "README.md",
+        "prior_credit": "Erdős asked the question in the 1959 paper. The 1974 article outlined the limit superior and stated that a full limit argument could be supplied. Paul Pollack and Carl Pomerance gave a complete proof in Section 6 of their 2016 paper. The fixed coprime power-bound theorem also implies the full limit.",
+        "revision": "fa0c086294bbb519eff73c27c5807fb2138033c1",
+        "sha256": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f"
+      },
+      "state": "ready",
+      "target_digest": "d641bf407359692c52e95829d9cda21b780df40d6fb16888f469538ead267b13"
     }
   }
 }
