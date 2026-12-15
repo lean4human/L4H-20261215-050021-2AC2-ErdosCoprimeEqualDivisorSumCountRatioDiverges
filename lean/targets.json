@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-050021-2AC2-ErdosCoprimeEqualDivisorSumCountRatioDiverges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d641bf407359692c52e95829d9cda21b780df40d6fb16888f469538ead267b13",
+      "source": {
+        "revision": "6e266ed19746ef4478458926cdcb5aedb29ceecd",
+        "path": "README.md",
+        "sha256": "e571d5aea2921322683c1a2fda1ea6d66714f3a0d39493b4555435c39905c025",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er59c, printed page 172, final question. Er74b, Section III, printed page 201, final paragraph, makes the cutoff explicit.",
+        "prior_credit": "Erdős asked the question in the 1959 paper. The 1974 article outlined the limit superior and stated that a full limit argument could be supplied. Paul Pollack and Carl Pomerance gave a complete proof in Section 6 of their 2016 paper. The fixed coprime power-bound theorem also implies the full limit."
+      },
+      "reading": {
+        "en": {
+          "statement": "For real $x\\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$, $\\gcd(a,b)=1$, and $\\sigma(a)=\\sigma(b)$.\n\nDoes $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$ hold?",
+          "title": "Erdős’s divergence question for the normalized count of coprime pairs with equal divisor sums",
+          "value": "This target records the historical question about eventual growth beyond every linear multiple of the cutoff."
+        },
+        "zh": {
+          "statement": "对实数 $x\\ge 1$，令 $h(x)$ 表示满足 $1\\le a<b<x$、$\\gcd(a,b)=1$ 和 $\\sigma(a)=\\sigma(b)$ 的正整数对 $(a,b)$ 的个数。\n\n是否有 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$？",
+          "title": "埃尔德什关于互素等约数和对归一化计数的发散问题",
+          "value": "这个目标保留了历史原问，要求互素对计数最终超过截点的任意固定倍数。"
+        }
+      }
+    }
+  }
 }
