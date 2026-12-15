@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $x\\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$",
+      "id": "positive-strict-pairs",
+      "lean_fragment": "let h : ℕ → ℕ := fun x =>\n  ((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Nat.Coprime p.1 p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(a,b)=1$",
+      "id": "coprimality",
+      "lean_fragment": "Nat.Coprime p.1 p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $\\sigma(n)=\\sum_{d\\mid n}d$ for the sum of its positive divisors.",
+      "id": "divisor-sum-definition",
+      "lean_fragment": "ArithmeticFunction.sigma 1 p.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sigma(a)=\\sigma(b)$",
+      "id": "equal-divisor-sums",
+      "lean_fragment": "ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$ hold?",
+      "id": "normalized-limit",
+      "lean_fragment": "Filter.Tendsto (fun x : ℕ => (h x : ℝ) / (x : ℝ)) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对实数 $x\\ge 1$，令 $h(x)$ 表示满足 $1\\le a<b<x$、$\\gcd(a,b)=1$ 和 $\\sigma(a)=\\sigma(b)$ 的正整数对 $(a,b)$ 的个数。\n\n是否有 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$？",
+      "id": "real-cutoff",
+      "lean_fragment": "let h : ℕ → ℕ := fun x =>\n  ((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Nat.Coprime p.1 p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card\nFilter.Tendsto (fun x : ℕ => (h x : ℝ) / (x : ℝ)) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa0c086294bbb519eff73c27c5807fb2138033c1",
+  "reading": {
+    "en": {
+      "contribution": "This entry registers the original full limit as a closed Lean proposition and records its relation to the published proof and the stronger formalized bound.",
+      "credit": "Paul Erdős posed the question in 1959 and restated it in 1974. Paul Pollack and Carl Pomerance proved the full limit in 2016. Yao Xu’s fixed Lean formalization records a stronger bound for the same count.",
+      "motivation": "Count coprime pairs with equal divisor sums and ask whether their number eventually exceeds every fixed multiple of the cutoff.",
+      "statement": "For real $x\\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$, $\\gcd(a,b)=1$, and $\\sigma(a)=\\sigma(b)$.\n\nDoes $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$ hold?",
+      "title": "Erdős’s divergence question for the normalized count of coprime pairs with equal divisor sums"
+    },
+    "zh": {
+      "contribution": "本条将完整的原问登记为闭合 Lean 命题，并记录书面证明及更强形式化下界与它的关系。",
+      "credit": "保罗·埃尔德什于 1959 年提出此问，1974 年重述。保罗·波拉克与卡尔·波默兰斯于 2016 年给出完整证明。Yao Xu 的固定 Lean 形式化给出了同一计数的更强下界。",
+      "motivation": "考察互素且约数和相同的正整数对，问计数是否最终超过截点的任意固定倍数。",
+      "statement": "对实数 $x\\ge 1$，令 $h(x)$ 表示满足 $1\\le a<b<x$、$\\gcd(a,b)=1$ 和 $\\sigma(a)=\\sigma(b)$ 的正整数对 $(a,b)$ 的个数。\n\n是否有 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{h(x)}{x}=+\\infty$？",
+      "title": "埃尔德什关于互素等约数和对归一化计数的发散问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-050021-2AC2-ErdosCoprimeEqualDivisorSumCountRatioDiverges",
+  "review_scope": {
+    "boundary_cases": "严格上端在整数截点排除等于截点的第二分量，非整数截点用上取整保持同一数对集。任何有限初值对 atTop 均无影响。",
+    "correspondence": {
+      "conclusion": "随着截点趋向正无穷，h(x)/x 趋向正无穷，即对每个实阈值最终都超过该阈值。",
+      "correspondence": "有限集积及过滤实现计数，实数类型的商与 Tendsto 表达全极限。上取整给出实截点与自然数截点间的双向等价。",
+      "definitions": "σ(n) 为所有正约数的和。h 是相异、互素且等约数和的正整数对按大小排序后的计数。",
+      "hypotheses": "每对满足 1≤a<b<x、最大公约数为一和约数和相等。实数截点取 x≥1，Lean 以自然数截点表达同一渐近问题。",
+      "reviewer": "site-review-Zrfitdx39_ECsTXZXHdSLtvcOxmF079vfJzpigOXcxk",
+      "scope": "历史分类为开放问题。1974 年第 202 页给出上极限纲要，2016 年第 6 节给出全极限的完整书面证明。固定近二次下界也是同一 h 的充分证据。",
+      "source_statement": "Er59c 第 172 页最后三问中的第三问，式（4）和其下的全极限。Er74b 第 III 节第 201 页末重述并明定 a<b<x。"
+    },
+    "dependencies": "冻结目标使用 Mathlib。书面证明以闭截点给出超线性下界，固定 Lean 来源的同一严格计数则提供近二次下界。两者分别推出所登记极限。",
+    "domains": "计数两分量为正整数，正文截点为 x≥1 的实数，Lean 截点为自然数，归一化商与目标阈值为实数。",
+    "nonvacuity": "例如 (14,15) 互素且约数和同为二十四，在截点十六计入。极限对每个实阈值提出最终的要求。",
+    "preparer": "site-publication-fa0c086294bbb519eff73c27c5807fb2138033c1",
+    "reviewer": "site-review-Zrfitdx39_ECsTXZXHdSLtvcOxmF079vfJzpigOXcxk",
+    "source_sha256": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f",
+    "target_digest": "d641bf407359692c52e95829d9cda21b780df40d6fb16888f469538ead267b13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Er59c, printed page 172, final question. Er74b, Section III, printed page 201, final paragraph, makes the cutoff explicit.",
+    "path": "README.md",
+    "prior_credit": "Erdős asked the question in the 1959 paper. The 1974 article outlined the limit superior and stated that a full limit argument could be supplied. Paul Pollack and Carl Pomerance gave a complete proof in Section 6 of their 2016 paper. The fixed coprime power-bound theorem also implies the full limit.",
+    "revision": "fa0c086294bbb519eff73c27c5807fb2138033c1",
+    "sha256": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f"
+  },
+  "source_digest": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f",
+  "sources": {
+    "README.md": {
+      "sha256": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h : ℕ → ℕ := fun x =>\n  ((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Nat.Coprime p.1 p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card\nFilter.Tendsto (fun x : ℕ => (h x : ℝ) / (x : ℝ)) Filter.atTop Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "d641bf407359692c52e95829d9cda21b780df40d6fb16888f469538ead267b13"
+  },
+  "target_id": "proposition"
+}

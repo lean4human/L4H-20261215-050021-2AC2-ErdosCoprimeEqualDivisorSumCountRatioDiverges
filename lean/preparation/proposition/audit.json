@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "当自然截点为十五时排除第二分量十五，截点为十六时该分量进入区间。",
+      "clause": "positive-strict-pairs",
+      "conclusion": "每个符合限制的相异数对只按较小分量在前的顺序计数一次。",
+      "definitions": "两个 Finset.Ico 1 x 给出下端闭、上端开的自然数区间，card 取基数。",
+      "dependencies": "这条只用 Mathlib 的自然数半开区间、有限集笛卡儿积、过滤和基数。",
+      "hypotheses": "两个分量都至少为一，第二个分量严格小于截点，首个分量严格小于第二个。",
+      "nonvacuity": "例如十四与十五都是正整数，在十六处形成符合区间及严格顺序的候选对。",
+      "quantifiers": "在每个截点对两个正整数分量取有限积，再以严格顺序选取代表。",
+      "scope_and_credit": "1959 年原问称此计数为 g，1974 年第 201 页末明确写出 a < b < x。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相等分量已被严格顺序排除。任何最大公约数大于一的候选都会被过滤。",
+      "clause": "coprimality",
+      "conclusion": "只有最大公约数等于一的候选对计入 h，符合原文式（4）的条件。",
+      "definitions": "Nat.Coprime p.1 p.2 表示这两个自然整数的最大公约数等于一。",
+      "dependencies": "使用 Mathlib 的 Nat.Coprime 以及自然数 gcd 等于一的数学解释。",
+      "hypotheses": "互素条件与大小顺序以及两个约数和相等同时成立，三个条件都由过滤保留。",
+      "nonvacuity": "十四与十五互素且各自约数和为二十四，在自然截点十六确实被计入。",
+      "quantifiers": "对有限积中的每个候选对应用互素谓词，每个截点使用同一规则。",
+      "scope_and_credit": "Er59c 第 172 页与 Er74b 第 201 页均明确保留互素条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数一的唯一正约数是一，因此其和为一。计数无需用到零的约数和。",
+      "clause": "divisor-sum-definition",
+      "conclusion": "指数一使每个求和项为正约数本身，对应英文假设与中文假设的同一算式。",
+      "definitions": "ArithmeticFunction.sigma 1 按正约数的一次幂求和，数值为自然数。",
+      "dependencies": "这里只依赖 Mathlib 的 ArithmeticFunction.sigma 定义及自然数求和。",
+      "hypotheses": "计数区间确保该算术函数只用于正整数，适用双语假设中的定义域。",
+      "nonvacuity": "例如十四的正约数为一、二、七、十四，求和得到二十四。",
+      "quantifiers": "约数和对每个正整数定义，Lean 中分别在候选对的两个分量求值。",
+      "scope_and_credit": "σ 是 Erdős 两篇原文所用的约数和函数，指数一给出书面证明采用的同一函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非同一个整数可以有相等约数和。重复分量即使约数和相等也无资格计入。",
+      "clause": "equal-divisor-sums",
+      "conclusion": "所计相等的是两个整数的全部正约数之和，完全对应原文式（4）的等式。",
+      "definitions": "等号比较 ArithmeticFunction.sigma 1 在两分量上的自然数值。",
+      "dependencies": "两边采用同一个 Mathlib 算术函数，有限集的过滤依据自然数等式。",
+      "hypotheses": "约数和相等与互素、正性和严格排序合取，过滤器同时实施这些限制。",
+      "nonvacuity": "十四的约数和与十五的一加三加五加十五均为二十四，见具体合格对。",
+      "quantifiers": "在每个截点逐对比较两个约数和，挑选满足等式的全部候选对。",
+      "scope_and_credit": "Er59c 式（4）和 Er74b 的重述均直接写 σ(a)=σ(b)，无需额外关于平方因子的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数零处的任何值都不影响 atTop，因为判定可把起始截点取为二或更大。",
+      "clause": "normalized-limit",
+      "conclusion": "Filter.Tendsto 同时要求输入趋向无穷和比值超过任意有限阈值的最终性。",
+      "definitions": "Lean 的源和目标分别用自然数 atTop 与实数 atTop，h n 与 n 都先转换为实数。",
+      "dependencies": "只使用 Mathlib 的 Filter.Tendsto、两端的 atTop 和实数除法表达命题。",
+      "hypotheses": "目标中的 h 固定为此前的互素等约数和计数，截点趋向无穷时分母最终为正。",
+      "nonvacuity": "对 M=1000 等任意具体阈值，结论要求在所选起点后的每个自然数截点都达到该阈值。",
+      "quantifiers": "对每一个实数阈值 M，存在自然数 N，使所有 n ≥ N 都有 h(n)/n ≥ M。",
+      "scope_and_credit": "Er59c 第三问要求全极限。Er74b 第 202 页的式（4）给出上极限的纲要，紧接着称全极限也可证明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数截点有 n=x 且仍排除 b=x，非整数截点也按同一严格不等式计数。",
+      "clause": "real-cutoff",
+      "conclusion": "自然数极限由该不等式推出实数极限，反向把实数极限限制到自然数即可。",
+      "definitions": "对整数 b，条件 b<x 等价于 b<⌈x⌉，所以自然数计数与实截点计数相等。",
+      "dependencies": "实截点桥接只用整数上取整、正分母与非负计数，Lean 目标使用原有 Mathlib 表达。",
+      "hypotheses": "x ≥ 1 时 n ≥ x > 0，计数非负，因此 h(x)/x ≥ h(n)/n。",
+      "nonvacuity": "例如 x=15.1 与 n=16 包含相同数对，且 x=15 时公认的合格对 (14,15) 被排除。",
+      "quantifiers": "任取实数截点 x ≥ 1，置 n=⌈x⌉。当 x 趋向无穷时 n 也趋向无穷。",
+      "scope_and_credit": "Pollack–Pomerance 用闭截点 g，h(x)=g(⌈x⌉−1)。固定近二次下界使用严格截点同一 h。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24ec87426a4a33cc654f0d5c655c636ab808e6553833555b66a45e32fed41342",
+  "repository": "lean4human/L4H-20261215-050021-2AC2-ErdosCoprimeEqualDivisorSumCountRatioDiverges",
+  "reviewer_operation": "site-review-Zrfitdx39_ECsTXZXHdSLtvcOxmF079vfJzpigOXcxk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1959 年印刷第 172 页将互素等约数和解的归一化全极限明确列为第三问。1974 年印刷第 201 页明确限定 a<b<x 并重述 h(x)/x→∞，第 202 页式（4）只展开上极限纲要，随后称可另证全极限。冻结目标逐项保留正整数、严格截点、互素、相等约数和及全极限。对实 x≥1，取 n=⌈x⌉，计数相等且 h(x)/x≥h(n)/n，反向沿自然数限制，所以冻结命题及它的否定均回答原问。Pollack–Pomerance 第 6 节印刷页 23–24 证明闭截点计数 g(x)>x^1.4 对所有充分大的 x 成立。h(x)=g(⌈x⌉−1)，且 (⌈x⌉−1)/x→1，故这一结果覆盖严格截点的全极限。固定 Lean 声明对每个 ε>0 和所有充分大自然数 n 给出 h(n)>n^(2−ε)。取 ε=1/2 并除以 n>0 得 h(n)/n>√n，已足以覆盖冻结目标。",
+  "source_digest": "49af0538b4cf3eac02868e26e25cbdd783cb2ea1d13e98ee762899bccbbd701f",
+  "target_id": "proposition"
+}
